@@ -155,7 +155,9 @@ st.markdown('''<div class="next-strip"><div class="next-actions">
 <span class="next-action"><b>04</b> Test app &amp; channels</span>
 </div></div>''',unsafe_allow_html=True)
 
-with st.expander('FEST50 and customers', expanded=st.session_state.get('detail_open') == 'FEST50 and customers'):
+st.selectbox('Explore the details', ['Overview', 'FEST50 and customers', 'Refunds and stores', 'App and marketing', 'Appendix'], key='detail_open')
+
+if st.session_state.detail_open == 'FEST50 and customers':
     st.subheader('FEST50 and repeat behaviour')
     st.markdown('**Compare every coupon**')
     coupon_months=sorted(coupons.month.unique())
@@ -188,7 +190,7 @@ with st.expander('FEST50 and customers', expanded=st.session_state.get('detail_o
         column.caption(f"{int(r['repeats']):,} of {int(r['customers']):,} customers placed another delivered order within 30 days.")
     st.caption('First orders April–August; signup on or after 1 April IST. Late means delivery took more than the promised time plus five minutes. Repeat means a next delivered order within 720 hours. Association does not prove lateness caused the difference.')
 
-with st.expander('Refunds and stores', expanded=st.session_state.get('detail_open') == 'Refunds and stores'):
+if st.session_state.detail_open == 'Refunds and stores':
     st.subheader('Refund concentration and delivery operations')
     month_filter, store_filter = st.columns(2)
     selected_month=month_filter.selectbox('Order month',sorted(econ.month.unique()),index=len(econ)-1,key='ops_month')
@@ -204,7 +206,7 @@ with st.expander('Refunds and stores', expanded=st.session_state.get('detail_ope
     week_chart.plotly_chart(readable_figure(px.line(sw,x='week',y='late_pct',markers=True,labels={'late_pct':'Late deliveries (%)','week':'Week starting Monday'},title=f'{chosen}: weekly late share').update_layout(height=245,margin=dict(t=42,b=32,l=20,r=10))),use_container_width=True, key='chart_5', config=PLOT_CONFIG)
     st.caption('Late = actual delivery time > promise + 5 minutes. Weekly observations near the dataset boundaries can be partial weeks.')
 
-with st.expander('App and marketing', expanded=st.session_state.get('detail_open') == 'App and marketing'):
+if st.session_state.detail_open == 'App and marketing':
     st.subheader('Other board questions: app and marketing')
     st.info('These are included because the CEO asked about rolling back v5.0 and where to spend marketing. The data does not establish that the app caused the CM decline. Marketing spend is outside the supplied contribution-margin model.')
     st.markdown('**App conversion: compare within each city**')
@@ -218,7 +220,7 @@ with st.expander('App and marketing', expanded=st.session_state.get('detail_open
     st.dataframe(marketing.round(2),hide_index=True,use_container_width=True, key='table_2')
     st.caption('CAC is not lifetime value or incremental acquisition cost. Channel mix, retention and margin must be considered before reallocating spend.')
 
-with st.expander('Appendix', expanded=False):
+if st.session_state.detail_open == 'Appendix':
     tab_gmv, tab_margin, tab_plan = st.tabs(['GMV reconciliation', 'Why margins fell', 'Full 90-day plan'])
     with tab_gmv:
         st.info('Dashboard GMV is a candidate reconstruction, not an observed dashboard export. Actual monthly dashboard values are unavailable; the unexplained gap is unknown.')
