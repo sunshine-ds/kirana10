@@ -77,7 +77,7 @@ city_weight=agg.pivot(index='city',columns='app_version',values='sessions')['5.0
 adjusted=((city_rate['5.0']-city_rate['4.9'])*city_weight).sum()/city_weight.sum()*100
 st.markdown("""<style>
 [data-testid="stAppViewContainer"], [data-testid="stHeader"] {background-color:#ffffff;color:#10263b;}
-.block-container {padding-top: 3.65rem; padding-bottom: 1rem; max-width: 96%; padding-left:1rem; padding-right:1rem;}
+.block-container {padding-top: 2.5rem; padding-bottom: 1rem; max-width: 96%; padding-left:1rem; padding-right:1rem;}
 [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {gap:.65rem;}
 [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] {gap:.65rem;}
 [data-testid="stMainBlockContainer"] h2 {font-size:1.2rem;}
@@ -86,7 +86,7 @@ st.markdown("""<style>
 [data-testid="stMainBlockContainer"] p, [data-testid="stMainBlockContainer"] label {font-size:.84rem;line-height:1.38;}
 [data-testid="stExpander"] details {border-color:#e4eaf0;border-radius:9px;}
 [data-testid="stExpander"] summary {min-height:42px;}
-.story-kicker {color:#526575;font-size:.75rem;font-style:italic;font-weight:400;margin-bottom:.24rem}
+.story-kicker {display:inline-block;color:#086f69;background:#e5f5f1;border:1px solid #c9e9e1;border-radius:6px;padding:4px 10px;font-size:.78rem;font-style:normal;font-weight:750;letter-spacing:.02em;margin-bottom:.45rem}
 .story-title {color:#10263b;font-size:1.48rem;line-height:1.24;font-weight:750;letter-spacing:-.025em;margin-bottom:.2rem}
 .story-subtitle {color:#718093;font-size:.77rem;margin-bottom:.55rem}
 [data-testid="stMetric"] {background:#f7f9fb;border:1px solid #e9eef2;border-radius:9px;padding:8px 11px; min-height:88px; height:88px; box-sizing:border-box;}
