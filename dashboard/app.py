@@ -88,7 +88,7 @@ st.markdown("""<style>
 [data-testid="stExpander"] details {border-color:#e4eaf0;border-radius:9px;}
 [data-testid="stExpander"] summary {min-height:42px;}
 .story-kicker {display:flex;align-items:center;gap:10px;color:#0d6f69;font-size:1rem;font-weight:700;letter-spacing:.025em;margin-bottom:.35rem}.story-kicker img {width:34px;height:34px;flex:none}
-.story-title {color:#10263b;font-size:1.48rem;line-height:1.24;font-weight:750;letter-spacing:-.025em;margin-bottom:.2rem}
+.story-title {color:#10263b;font-size:1.2rem;line-height:1.24;font-weight:750;letter-spacing:-.025em;margin-bottom:.2rem}
 .story-subtitle {color:#718093;font-size:.77rem;margin-bottom:.55rem}
 [data-testid="stMetric"] {background:#f7f9fb;border:1px solid #e9eef2;border-radius:9px;padding:8px 11px; min-height:88px; height:88px; box-sizing:border-box;}
 [data-testid="stMetricValue"] {color:#10263b;font-size:1.5rem;line-height:1.15}
@@ -109,7 +109,7 @@ div.stButton > button:hover {border-color:#0d9488;color:#0d8078}
 [data-testid="stAlert"] {padding:.5rem .75rem;border-radius:9px}
 [data-testid="stExpander"] summary {min-height:38px;}
 </style>""",unsafe_allow_html=True)
-st.markdown(f'<div class="story-kicker"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMwZDgwNzgiLz48cGF0aCBkPSJNMTMgMjVoMzhsLTQtMTBIMTd6IiBmaWxsPSIjYmRlY2UwIi8+PHBhdGggZD0iTTE3IDI4djIxaDMwVjI4IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMyA0M3YtN205IDdWMzBtOSAxM3YtMTAiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+" alt="" />Kirana10 · board overview</div><div class="story-title">An average order loses {currency(abs(nov.cm_avg))}.</div><div class="story-subtitle">The growth story through November 2026 · clean delivered orders · IST</div>',unsafe_allow_html=True)
+st.markdown(f'<div class="story-kicker"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMwZDgwNzgiLz48cGF0aCBkPSJNMTMgMjVoMzhsLTQtMTBIMTd6IiBmaWxsPSIjYmRlY2UwIi8+PHBhdGggZD0iTTE3IDI4djIxaDMwVjI4IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMyA0M3YtN205IDdWMzBtOSAxM3YtMTAiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+" alt="" />Kirana10</div><div class="story-title">An average order loses {currency(abs(nov.cm_avg))}.</div><div class="story-subtitle">The growth story through November 2026 · clean delivered orders · IST</div>',unsafe_allow_html=True)
 q1,q2,q3,q4=st.columns(4)
 q1.metric('November GMV',f'₹{nov.gmv/CRORE:,.2f} cr',f'{(nov.gmv/sep.gmv-1)*100:+.2f}% vs Sep')
 q2.metric('CM per order',currency(nov.cm_avg),f'{"-" if change<0 else "+"}₹{abs(change):,.2f} vs Sep')
