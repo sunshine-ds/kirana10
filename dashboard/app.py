@@ -76,6 +76,7 @@ city_rate=agg.pivot(index='city',columns='app_version',values='rate')
 city_weight=agg.pivot(index='city',columns='app_version',values='sessions')['5.0']
 adjusted=((city_rate['5.0']-city_rate['4.9'])*city_weight).sum()/city_weight.sum()*100
 st.markdown("""<style>
+[data-testid="stHeader"] {background: transparent;}
 [data-testid="stAppViewContainer"], [data-testid="stHeader"] {background-color:#ffffff;color:#10263b;}
 .block-container {padding-top: 0; padding-bottom: 1rem; max-width: 96%; padding-left:1rem; padding-right:1rem;}
 [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {gap:.65rem;}
