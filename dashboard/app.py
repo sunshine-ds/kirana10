@@ -86,7 +86,7 @@ st.markdown("""<style>
 [data-testid="stMainBlockContainer"] p, [data-testid="stMainBlockContainer"] label {font-size:.84rem;line-height:1.38;}
 [data-testid="stExpander"] details {border-color:#e4eaf0;border-radius:9px;}
 [data-testid="stExpander"] summary {min-height:42px;}
-.story-kicker {color:#0d8078;font-size:.66rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.24rem}
+.story-kicker {color:#526575;font-size:.75rem;font-style:italic;font-weight:400;margin-bottom:.24rem}
 .story-title {color:#10263b;font-size:1.48rem;line-height:1.24;font-weight:750;letter-spacing:-.025em;margin-bottom:.2rem}
 .story-subtitle {color:#718093;font-size:.77rem;margin-bottom:.55rem}
 [data-testid="stMetric"] {background:#f7f9fb;border:1px solid #e9eef2;border-radius:9px;padding:8px 11px; min-height:88px; height:88px; box-sizing:border-box;}
@@ -148,12 +148,7 @@ t2.button(f"**Hyderabad · {currency(hyd.refunds/100000,' lakh')}**  \nNovember 
 t3.button(f"**{worst.store_id} · {worst.late_share*100:.1f}% late**  \n{worst.city} dark store →",key='tile_store',on_click=open_page,args=('Refunds and stores',),use_container_width=True)
 t4.button(f"**App v5.0 · {adjusted:+.2f} pp**  \nWithin-city conversion · board question →",key='tile_app',on_click=open_page,args=('App and marketing',),use_container_width=True)
 st.markdown('<div class="story-section">Next 90 days</div>',unsafe_allow_html=True)
-st.markdown('''<div class="next-strip"><div class="next-actions">
-<span class="next-action"><b>01</b> Tighten the offer</span><span class="next-arrow" aria-hidden="true">→</span>
-<span class="next-action"><b>02</b> Investigate refunds</span><span class="next-arrow" aria-hidden="true">→</span>
-<span class="next-action"><b>03</b> Fix the late store</span><span class="next-arrow" aria-hidden="true">→</span>
-<span class="next-action"><b>04</b> Test app &amp; channels</span>
-</div></div>''',unsafe_allow_html=True)
+st.markdown('<div class="next-strip"><div class="next-actions"><span class="next-action"><b>01</b> Tighten the offer</span><span class="next-arrow" aria-hidden="true">→</span><span class="next-action"><b>02</b> Investigate refunds</span><span class="next-arrow" aria-hidden="true">→</span><span class="next-action"><b>03</b> Fix the late store</span><span class="next-arrow" aria-hidden="true">→</span><span class="next-action"><b>04</b> Test app &amp; channels</span></div></div>', unsafe_allow_html=True)
 
 st.selectbox('Explore the details', ['Overview', 'FEST50 and customers', 'Refunds and stores', 'App and marketing', 'Appendix'], key='detail_open')
 
